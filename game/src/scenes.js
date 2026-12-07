@@ -117,7 +117,11 @@ export function drawSceneProps(ctx, state, layer, time) {
       if (s === 'quay' && !flag(state, 'pipeTaken')) drawItemIcon(ctx, 'pipe', 704, 584, 40);
       if (s === 'ending') drawFerry(ctx, time);
       const pipeBack = flag(state, 'pipeReturned');
+      ctx.shadowColor = 'rgba(6,4,12,0.7)';
+      ctx.shadowBlur = 10;
       drawBram(ctx, 784, 560, pipeBack, pipeBack ? 'warm' : 'gruff', time);
+      ctx.shadowColor = 'rgba(0,0,0,0)';
+      ctx.shadowBlur = 0;
       if (s === 'quay' && !flag(state, 'hookTaken')) {
         ctx.save();
         ctx.translate(1084, 444);

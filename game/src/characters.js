@@ -72,6 +72,17 @@ export function drawIsla(ctx, x, y, scale, facing, walk, lantern, time) {
   ctx.fill();
   ctx.fillStyle = '#2a1a14';
   ctx.fillRect(7, -161, 3, 3);
+  ctx.fillStyle = 'rgba(220,110,90,0.55)';
+  ctx.beginPath();
+  ctx.arc(6, -152, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#d9a07e';
+  ctx.beginPath();
+  ctx.moveTo(14, -158);
+  ctx.lineTo(18, -153);
+  ctx.lineTo(13, -152);
+  ctx.closePath();
+  ctx.fill();
   // Knitted hat with bobble.
   ctx.fillStyle = '#d9a441';
   ctx.beginPath();
@@ -190,6 +201,13 @@ export function drawBram(ctx, x, y, pipe, mood, time) {
   const brow = mood === 'warm' ? 0 : 2;
   ctx.fillRect(-9, -175 + brow, 5, 3);
   ctx.fillRect(4, -175 + brow, 5, 3);
+  ctx.fillStyle = '#eeeae0';
+  ctx.fillRect(-11, -180 + brow, 8, 3);
+  ctx.fillRect(3, -180 + brow, 8, 3);
+  ctx.fillStyle = '#c8705a';
+  ctx.beginPath();
+  ctx.arc(0, -166, 5, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#e8b52a';
   ctx.beginPath();
   ctx.ellipse(0, -186, 32, 9, -0.08, 0, Math.PI * 2);

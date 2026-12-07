@@ -121,7 +121,7 @@ export function stageShot(name, game) {
   s.hero.y = 588;
   s.hero.facing = 1;
   perform(game, 'bram', null, true);
-  s.hero.x = 870;
+  s.hero.x = 906;
   s.hero.y = 594;
   s.hero.facing = 1;
   settle(game);

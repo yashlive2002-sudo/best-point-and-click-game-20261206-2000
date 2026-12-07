@@ -35,7 +35,12 @@ export function renderFrame(ctx, game, view) {
   const hero = state.hero;
   if (!view.title) {
     const lanternLevel = flag(state, 'lanternSpent') ? 0 : state.lantern ? 1 : 0.45;
+    // A soft dark rim so Isla reads by silhouette against any backdrop.
+    ctx.shadowColor = 'rgba(6,4,12,0.75)';
+    ctx.shadowBlur = 10;
     drawIsla(ctx, hero.x, hero.y, SCENES[state.scene].scale(hero.y) * 1.1, hero.facing, hero.moving ? hero.walk : 0, lanternLevel, time);
+    ctx.shadowColor = 'rgba(0,0,0,0)';
+    ctx.shadowBlur = 0;
   }
   const inStage = pointer.inside && pointer.y > STAGE.top && pointer.y < STAGE.bottom;
   const hovered = !view.title && inStage ? hotspotAt(state, pointer.x, pointer.y) : null;
