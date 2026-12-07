@@ -71,8 +71,8 @@ export function drawMemoryLantern(ctx, state, at, glowTimes, readSeconds, time) 
   // Dim the room, leaving the pool.
   const dim = ctx.createRadialGradient(mx, my, r * 0.5, mx, my, r * 2.4);
   dim.addColorStop(0, 'rgba(4,12,34,0)');
-  dim.addColorStop(0.4, 'rgba(4,12,34,0.34)');
-  dim.addColorStop(1, 'rgba(4,12,34,0.6)');
+  dim.addColorStop(0.4, 'rgba(4,12,34,0.22)');
+  dim.addColorStop(1, 'rgba(4,12,34,0.46)');
   ctx.fillStyle = dim;
   ctx.fillRect(0, STAGE.top, VIEW.width, h);
   glow(ctx, mx, my, r * 1.1, '#7fe8ff', 0.18);

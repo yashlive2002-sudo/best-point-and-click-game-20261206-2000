@@ -79,6 +79,88 @@ function paintTower(ctx, rng, night) {
   ctx.fill();
 }
 
+/** The quay's working clutter: a gas lamp, a net over the crates, buoys, a coil of rope, gulls on the rail. */
+function paintQuayClutter(ctx, rng, night) {
+  // Gas lamp on an iron post, between the tower and the noticeboard.
+  ctx.fillStyle = '#1a1620';
+  ctx.fillRect(338, 330, 6, 196);
+  ctx.fillRect(326, 522, 30, 6);
+  ctx.beginPath();
+  ctx.moveTo(330, 334);
+  ctx.lineTo(352, 334);
+  ctx.lineTo(346, 304);
+  ctx.lineTo(336, 304);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#ffd27a';
+  ctx.fillRect(334, 310, 14, 20);
+  glow(ctx, 341, 320, night ? 120 : 80, '#ffb85a', night ? 0.75 : 0.5);
+  glow(ctx, 341, 540, 90, '#ffb85a', night ? 0.25 : 0.12);
+  // Fishing net slung over the stacked crates, with cork floats.
+  ctx.strokeStyle = night ? 'rgba(150,140,120,0.6)' : 'rgba(70,90,80,0.8)';
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 9; i += 1) {
+    ctx.beginPath();
+    ctx.moveTo(548 + i * 10, 420);
+    ctx.quadraticCurveTo(552 + i * 9, 470, 540 + i * 12, 528);
+    ctx.stroke();
+  }
+  for (let j = 0; j < 6; j += 1) {
+    ctx.beginPath();
+    ctx.moveTo(546, 432 + j * 17);
+    ctx.quadraticCurveTo(590, 440 + j * 17, 640, 430 + j * 18);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 5; i += 1) {
+    ctx.fillStyle = '#d9a441';
+    ctx.beginPath();
+    ctx.ellipse(552 + i * 20, 424 + (i % 2) * 4, 6, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Striped buoys hanging off the noticeboard post and lying by the bollard.
+  const buoy = (x, y, r, c1, c2) => {
+    ctx.fillStyle = c1;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * 1.25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = c2;
+    ctx.fillRect(x - r, y - r * 0.25, r * 2, r * 0.5);
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath();
+    ctx.arc(x - r * 0.35, y - r * 0.5, r * 0.25, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  buoy(410, 452, 11, night ? '#8a3a3a' : '#d24a3a', '#f2eee0');
+  buoy(434, 470, 9, night ? '#3a5a8a' : '#e8b52a', '#2a2a30');
+  buoy(706, 528, 13, night ? '#8a3a3a' : '#d24a3a', '#f2eee0');
+  // Coil of rope on the boards.
+  ctx.strokeStyle = night ? '#8a7a60' : '#c8b07a';
+  ctx.lineWidth = 4;
+  for (let k = 0; k < 4; k += 1) {
+    ctx.beginPath();
+    ctx.ellipse(930, 586, 30 - k * 6, 10 - k * 2, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  // Gulls perched on the gallery rail.
+  for (const [gx, gy, f] of [[170, 140, 1], [300, 140, -1], [318, 140, 1]]) {
+    ctx.save();
+    ctx.translate(gx, gy);
+    ctx.scale(f, 1);
+    ctx.fillStyle = night ? '#c8c8d8' : '#f4f0e8';
+    ctx.beginPath();
+    ctx.ellipse(0, -8, 9, 6, 0, 0, Math.PI * 2);
+    ctx.arc(7, -14, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#4a4a58';
+    ctx.beginPath();
+    ctx.ellipse(-3, -9, 7, 3, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#e8a030';
+    ctx.fillRect(10, -15, 5, 2);
+    ctx.restore();
+  }
+}
+
 /** Saltmere Quay: the dark lighthouse left, a sunset sea right, a wooden pier and Bram's bollard. */
 export function paintQuay({ night = false } = {}) {
   const { canvas, ctx } = makeLayer(W, H);
@@ -200,6 +282,7 @@ export function paintQuay({ night = false } = {}) {
   ctx.beginPath();
   ctx.ellipse(780, 512, 32, 11, 0, 0, Math.PI * 2);
   ctx.fill();
+  paintQuayClutter(ctx, rng, night);
   // Post at the pier's far corner, its rope running down into the water to the lobster pot.
   ctx.fillStyle = night ? '#1b1418' : '#4a2c1c';
   ctx.fillRect(1228, 440, 18, 62);
@@ -222,18 +305,105 @@ export function paintQuay({ night = false } = {}) {
   return canvas;
 }
 
+/** A lived-in keeper's room: a shelf of jars and a ship in a bottle, Gran's coat on its peg, herbs, a rope coil. */
+function paintStudyClutter(ctx, rng) {
+  // Shelf between the window and the calendar.
+  ctx.fillStyle = '#5a3a22';
+  ctx.fillRect(560, 336, 150, 10);
+  ctx.fillStyle = '#3a2414';
+  ctx.fillRect(566, 346, 8, 14);
+  ctx.fillRect(696, 346, 8, 14);
+  const jars = [['#6a9a5a', 18, 30], ['#c9a03a', 14, 22], ['#8a4a6a', 16, 34], ['#5a7a9a', 12, 18]];
+  let x = 572;
+  for (const [c, w, h] of jars) {
+    ctx.fillStyle = mix(c, c, 0, 0.75);
+    ctx.beginPath();
+    ctx.roundRect(x, 336 - h, w, h, 4);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fillRect(x + 3, 338 - h, 3, h - 6);
+    ctx.fillStyle = '#3a2a1a';
+    ctx.fillRect(x + 2, 332 - h, w - 4, 5);
+    x += w + 8;
+  }
+  // Ship in a bottle.
+  ctx.fillStyle = 'rgba(160,220,230,0.35)';
+  ctx.beginPath();
+  ctx.ellipse(668, 322, 26, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(690, 318, 14, 8);
+  ctx.fillStyle = '#5a3a22';
+  ctx.fillRect(652, 326, 30, 5);
+  ctx.fillStyle = '#efe6d0';
+  ctx.beginPath();
+  ctx.moveTo(664, 325);
+  ctx.lineTo(664, 310);
+  ctx.lineTo(676, 324);
+  ctx.closePath();
+  ctx.fill();
+  // Gran's keeper coat on a peg by the door, with her sou'wester.
+  ctx.fillStyle = '#2a2a3e';
+  ctx.beginPath();
+  ctx.moveTo(150, 230);
+  ctx.quadraticCurveTo(136, 300, 140, 360);
+  ctx.lineTo(176, 360);
+  ctx.quadraticCurveTo(178, 300, 166, 230);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#c9a03a';
+  for (let i = 0; i < 4; i += 1) ctx.fillRect(156, 248 + i * 24, 4, 4);
+  ctx.fillStyle = '#2a2a3e';
+  ctx.beginPath();
+  ctx.ellipse(158, 222, 20, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Bundles of drying herbs hanging from a beam.
+  ctx.fillStyle = '#3a2414';
+  ctx.fillRect(560, 60, 360, 10);
+  for (let i = 0; i < 6; i += 1) {
+    const hx = 590 + i * 56;
+    ctx.strokeStyle = '#7a6a4a';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(hx, 70);
+    ctx.lineTo(hx, 92);
+    ctx.stroke();
+    brushFill(ctx, rng, (c) => { c.beginPath(); c.moveTo(hx - 12, 92); c.lineTo(hx + 12, 92); c.lineTo(hx + 4, 130); c.lineTo(hx - 4, 130); c.closePath(); }, i % 2 ? '#5a7a4a' : '#7a6a3a', { count: 14, size: 5, angle: Math.PI / 2, bounds: [hx - 12, 92, 24, 40] });
+  }
+  // Coil of rope and a tin bucket by the barrel.
+  ctx.strokeStyle = '#b8a070';
+  ctx.lineWidth = 4;
+  for (let k = 0; k < 4; k += 1) {
+    ctx.beginPath();
+    ctx.ellipse(440, 500, 28 - k * 6, 9 - k * 2, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#7a7f88';
+  ctx.beginPath();
+  ctx.moveTo(986, 470);
+  ctx.lineTo(1030, 470);
+  ctx.lineTo(1024, 508);
+  ctx.lineTo(992, 508);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#a8acb4';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(1008, 470, 20, Math.PI, 0);
+  ctx.stroke();
+}
+
 /** The keeper's room at the foot of the tower: stone walls, moon window, desk, stove, barrel, stair. */
 export function paintStudy() {
   const { canvas, ctx } = makeLayer(W, H);
   const rng = seededRandom(1203);
   // Curved stone wall.
-  vGradient(ctx, 0, 0, W, 500, [[0, '#1c1a2a'], [0.5, '#3a3040'], [1, '#4a3a3c']]);
+  vGradient(ctx, 0, 0, W, 500, [[0, '#2a2638'], [0.5, '#4c4050'], [1, '#5e4a46']]);
   for (let row = 0; row < 12; row += 1) {
     const y = 40 + row * 38;
     for (let col = -1; col < 16; col += 1) {
       const x = col * 92 + (row % 2) * 46 + between(rng, -6, 6);
       const curve = Math.sin(((x + 46) / W) * Math.PI) * 22;
-      brushFill(ctx, rng, (c) => { c.beginPath(); c.ellipse(x + 44, y + 16 + curve * 0.2, 44, 17, 0, 0, Math.PI * 2); }, jitter(rng, '#5a4a54', 0.1), { count: 14, size: 10, alpha: 0.3, bounds: [x, y, 92, 36] });
+      brushFill(ctx, rng, (c) => { c.beginPath(); c.ellipse(x + 44, y + 16 + curve * 0.2, 44, 17, 0, 0, Math.PI * 2); }, jitter(rng, '#6e5c64', 0.1), { count: 14, size: 10, alpha: 0.3, bounds: [x, y, 92, 36] });
     }
   }
   // Warm light from the stove on the left, cold moonlight from the window.
@@ -365,6 +535,7 @@ export function paintStudy() {
   }
   ctx.fillStyle = '#2b2430';
   ctx.fillRect(1250, 0, 30, 520);
+  paintStudyClutter(ctx, rng);
   vignette(ctx, 0, 0, W, H, 0.55);
   grain(ctx, rng, 0.06);
   return canvas;
@@ -545,6 +716,25 @@ export function drawLens(ctx, clean, lit, time) {
   }
   if (lit) {
     const pulse = 0.85 + 0.15 * Math.sin(time * 3);
+    if (clean) {
+      // Shafts of light thrown out through the glass all round the room.
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 14; k += 1) {
+        const a = (k / 14) * Math.PI * 2 + time * 0.15;
+        const g = ctx.createRadialGradient(cx, cy, 30, cx, cy, 620);
+        g.addColorStop(0, 'rgba(255,220,140,0.32)');
+        g.addColorStop(1, 'rgba(255,220,140,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(a - 0.05) * 700, cy + Math.sin(a - 0.05) * 700);
+        ctx.lineTo(cx + Math.cos(a + 0.05) * 700, cy + Math.sin(a + 0.05) * 700);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
     glow(ctx, cx, cy, clean ? 260 : 120, '#ffd27a', (clean ? 0.95 : 0.5) * pulse);
     glow(ctx, cx, cy, 60, '#ffffff', 0.9);
   }

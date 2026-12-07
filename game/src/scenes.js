@@ -111,6 +111,7 @@ export function drawSceneProps(ctx, state, layer, time) {
   const s = state.scene;
   if (s === 'quay' || s === 'ending') {
     if (layer === 'back') {
+      drawGulls(ctx, time, s === 'ending');
       if (s === 'ending' || flag(state, 'lit')) drawBeam(ctx, 238, 74, time);
       if (s === 'quay' && !flag(state, 'oilTaken')) drawItemIcon(ctx, 'oilcan', 598, 404, 42);
       if (s === 'quay' && !flag(state, 'pipeTaken')) drawItemIcon(ctx, 'pipe', 704, 584, 40);
@@ -138,6 +139,11 @@ export function drawSceneProps(ctx, state, layer, time) {
         ctx.fillRect(770, 474, 160, 12);
       }
       glow(ctx, 906, 346, 40, '#ffc35a', 0.5 + 0.1 * Math.sin(time * 7));
+      glow(ctx, 906, 380, 170, '#ffb060', 0.28 + 0.04 * Math.sin(time * 7));
+      ctx.fillStyle = '#fff2c0';
+      ctx.beginPath();
+      ctx.ellipse(906, 343, 3, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
     }
   } else if (s === 'lamp') {
     if (layer === 'back') {
@@ -177,6 +183,27 @@ function drawBeam(ctx, x, y, time) {
   }
   ctx.restore();
   glow(ctx, x, y, 80, '#ffe6a0', 0.95);
+}
+
+/** Gulls wheeling over the water: simple flapping wing strokes on slow loops. */
+function drawGulls(ctx, time, night) {
+  ctx.save();
+  ctx.strokeStyle = night ? 'rgba(220,225,240,0.8)' : 'rgba(40,24,48,0.85)';
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 4; i += 1) {
+    const t = time * (0.05 + i * 0.012) + i * 0.27;
+    const x = 480 + ((t % 1) * 900 + i * 160) % 820;
+    const y = 200 + i * 34 + Math.sin(time * 0.8 + i) * 18;
+    const flap = Math.sin(time * (5 + i) + i) * 7;
+    const span = 11 + i * 2;
+    ctx.beginPath();
+    ctx.moveTo(x - span, y - flap);
+    ctx.quadraticCurveTo(x - span / 2, y - 6 - flap / 2, x, y);
+    ctx.quadraticCurveTo(x + span / 2, y - 6 - flap / 2, x + span, y - flap);
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
 /** The Merrow ferry steaming in for the ending. */

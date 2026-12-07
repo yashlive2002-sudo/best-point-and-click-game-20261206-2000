@@ -35,7 +35,7 @@ export function renderFrame(ctx, game, view) {
   const hero = state.hero;
   if (!view.title) {
     const lanternLevel = flag(state, 'lanternSpent') ? 0 : state.lantern ? 1 : 0.45;
-    drawIsla(ctx, hero.x, hero.y, SCENES[state.scene].scale(hero.y), hero.facing, hero.moving ? hero.walk : 0, lanternLevel, time);
+    drawIsla(ctx, hero.x, hero.y, SCENES[state.scene].scale(hero.y) * 1.1, hero.facing, hero.moving ? hero.walk : 0, lanternLevel, time);
   }
   const inStage = pointer.inside && pointer.y > STAGE.top && pointer.y < STAGE.bottom;
   const hovered = !view.title && inStage ? hotspotAt(state, pointer.x, pointer.y) : null;

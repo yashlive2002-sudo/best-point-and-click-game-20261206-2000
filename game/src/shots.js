@@ -83,15 +83,17 @@ export function stageShot(name, game) {
     return { pointer: { x: 690, y: 330, inside: true }, showAll: true, time: 2.4 };
   }
   if (name === 'lamp') {
+    // The moment the flame takes: the lens blazes, and the crank waits to be wound.
     playToLamp(game);
     perform(game, 'reservoir', 'oilfull');
-    perform(game, 'lens', 'cloth', true);
+    perform(game, 'lens', 'cloth');
+    perform(game, 'burner', 'wick');
+    perform(game, 'burner', 'matches', true);
     settle(game);
-    s.hero.x = 560;
-    s.hero.y = 590;
-    s.hero.facing = 1;
-    s.held = 'wick';
-    return { pointer: { x: 652, y: 452, inside: true }, showAll: true, time: 3.1 };
+    s.hero.x = 968;
+    s.hero.y = 596;
+    s.hero.facing = -1;
+    return { pointer: { x: 846, y: 470, inside: true }, showAll: true, time: 3.1 };
   }
   if (name === 'ending') {
     playToLamp(game);

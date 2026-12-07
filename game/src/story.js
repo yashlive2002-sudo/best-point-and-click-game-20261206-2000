@@ -132,9 +132,10 @@ const ITEM_ON = {
   'cloth>lens': () => [['flag', 'lensClean'], ['drop', 'cloth'], ['task', 'lens'], ['sfx', 'polish'], say('isla', 'Ring by ring, the salt comes away. The glass starts to catch the starlight.')],
   'wick>burner': () => [['flag', 'wickIn'], ['drop', 'wick'], ['task', 'wick'], ['sfx', 'click'], say('isla', 'Old wick out, new wick in, trimmed square.')],
   'matches>burner': (s) => {
+    if (flag(s, 'lit')) return [say('isla', 'She’s already burning. Save the matches.')];
     if (!flag(s, 'reservoirFull') || !flag(s, 'wickIn')) return [say('isla', 'A flame now would just scorch a dry burner. Oil and wick first.')];
     if (!flag(s, 'lensClean')) return [say('isla', 'If I light it behind salted glass, the Merrow will see a smudge, not a light. Lens first.')];
-    return [['flag', 'lit'], ['drop', 'matches'], ['task', 'lit'], ['sfx', 'whoosh'], say('isla', 'Strike… The flame catches and the whole lens blazes gold!'), say('isla', 'Now she has to turn.')];
+    return [['flag', 'lit'], ['task', 'lit'], ['sfx', 'whoosh'], say('isla', 'Strike… The flame catches and the whole lens blazes gold!'), say('isla', 'Two matches left. Now she has to turn — the clockwork.')];
   },
   'pipe>tower_door': () => [say('isla', 'It’s a pipe, not a lockpick.')],
   'boathook>bram': () => [say('bram', 'Don’t you wave my own boathook at me.')],
